@@ -100,13 +100,43 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue)}
 #security .note{background:#131C33;color:#E4E7EC;border-left-color:var(--teal)}
 .cta{background:linear-gradient(135deg,#0B1220 0%,#16224A 100%);border-radius:16px;padding:72px 32px}
 footer{background:var(--card)}
+/* Services page */
+.svc-intro{padding:64px 0 96px}.svc-intro .hero{padding-top:0}
+.svc-lead{font-family:Newsreader,Georgia,serif;font-size:clamp(1.3rem,2.3vw,1.65rem);line-height:1.3;color:var(--navy);margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chips span{font-size:.8rem;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--text)}
+.sh{max-width:680px;margin-bottom:40px}.sh p{font-size:1.05rem}
+.svc-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.svc-sec .card{display:flex;flex-direction:column}
+.pts{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px}
+.pts li{position:relative;padding-left:24px;color:var(--mute);font-size:.94rem;line-height:1.55}
+.pts li:before{content:"";position:absolute;left:2px;top:.42em;width:10px;height:5px;border-left:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(-45deg)}
+.more{margin-top:auto;padding-top:20px;font-size:.9rem;font-weight:500;color:var(--blue);text-decoration:none}.more:hover{text-decoration:underline}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.svc-sec .tile{flex-direction:row;gap:16px;align-items:flex-start;padding:24px}.tile .ic{flex:none;margin:0}.tile h3{margin:2px 0 6px}.tile p{margin:0;font-size:.92rem}
+.tile-cta{text-decoration:none;border-style:dashed}
+.adv{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.adv p{margin:0;font-size:.94rem}
+.band-dark{background:#0B1220;border-block:1px solid #1F2A44}
+.band-dark h2,.band-dark h3{color:#F2F4F7}.band-dark p{color:#9AA6BC}.band-dark .eyebrow{color:#8FA8FF}
+.band-dark .card{background:#101828;border-color:#1F2A44}.band-dark .card:hover{border-color:var(--teal)}.band-dark .ic{border-color:#1F2A44;color:#8FA8FF}
+.split{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+@media(min-width:901px){.split-l{position:sticky;top:110px}}@media(max-width:900px){.split{grid-template-columns:1fr;gap:36px}}
+.phases{display:flex;align-items:center;gap:10px;margin-top:24px;flex-wrap:wrap}.phases span{font-size:.82rem;font-weight:500;padding:6px 14px;border-radius:99px;border:1px solid var(--blue);color:var(--blue)}.phases i{width:24px;height:1px;background:var(--line)}
+.tl{list-style:none;margin:0;padding:0;counter-reset:s}
+.tl li{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}.tl li:first-child{padding-top:0}.tl li:last-child{border-bottom:0}
+.tl li:before{counter-increment:s;content:counter(s,decimal-leading-zero);width:44px;height:44px;border-radius:50%;border:1px solid var(--blue);color:var(--blue);display:grid;place-items:center;font-family:Newsreader,Georgia,serif;font-size:1.05rem}
+.tl h3{margin:4px 0 4px}.tl p{margin:0;font-size:.94rem}
+.ill{display:block;width:100%;height:auto}.ill .pn{fill:var(--card);stroke:var(--line)}.ill .fl{fill:var(--bg);stroke:var(--line)}.ill .ln{fill:var(--line)}.ill .dv{stroke:var(--line);stroke-width:1.5}
+.ill .ac{fill:var(--blue)}.ill .t{fill:var(--text);font-family:Inter,system-ui,sans-serif}.ill .b{font-size:12px;font-weight:600}.ill .sm{font-size:10px;fill:var(--mute)}.ill .xs{font-size:10px;font-weight:500}.ill .ok{fill:#079455}
+.ill .cap{font-size:10px;font-weight:600;fill:var(--blue);letter-spacing:.08em;text-transform:uppercase}
+.ill .okf{fill:#DCFAE6;stroke:#079455}.ill .ck{fill:none;stroke:#079455;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ill .pend{fill:#FEF0C7;stroke:#DC6803;stroke-dasharray:3 3}
+.ill .arw{stroke:var(--blue);stroke-width:1.5;stroke-dasharray:4 4}.ill .db{fill:none;stroke:var(--teal);stroke-width:2}.ill .dbf{fill:var(--soft);stroke:var(--teal);stroke-width:2}.ill .bars rect{fill:var(--blue);opacity:.85}.ill .bars rect:last-child{fill:var(--teal)}
 </style>
 </head>
 <body>
 <header><div class="w"><nav aria-label="Primary">
 <a class="logo" href="#top" aria-label="Finvoizer home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#315EFB"/><rect x="18" y="15" width="8" height="34" rx="4" fill="#fff"/><rect x="18" y="15" width="28" height="8" rx="4" fill="#fff"/><rect x="18" y="28" width="22" height="8" rx="4" fill="#fff"/><circle cx="46" cy="32" r="7" fill="#19B6A4"/></svg>finvoizer</a>
 <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
-<div class="links" id="links"><a href="#p-platform">Platform</a><a href="#p-solutions">Solutions</a><a href="#p-how">How It Works</a><a href="#p-security">Security</a><a href="#p-about">About</a><a href="mailto:info@finvoizer.com?subject=Enquiry" class="btn p">Book a Demo</a></div>
+<div class="links" id="links"><a href="#p-platform">Platform</a><a href="#p-services">Services</a><a href="#p-solutions">Solutions</a><a href="#p-how">How It Works</a><a href="#p-security">Security</a><a href="#p-about">About</a><a href="mailto:info@finvoizer.com?subject=Enquiry" class="btn p">Book a Demo</a></div>
 </nav></div></header>
 
 <main id="top">
@@ -198,7 +228,7 @@ footer{background:var(--card)}
 <section id="resources" style="padding-top:0"><div class="w"><div class="cta">
 <h2>Ready to Rethink Accounts Payable?</h2>
 <p>See how Finvoizer can help your team simplify invoice processing and bring greater visibility to finance operations.</p>
-<a class="btn p" href="mailto:info@finvoizer.com?subject=Enquiry">Book a Demo</a> <a class="btn" href="#contact">Contact Us</a>
+<a class="btn p" href="mailto:info@finvoizer.com?subject=Enquiry">Book a Demo</a> <a class="btn" href="mailto:info@finvoizer.com?subject=Enquiry">Contact Us</a>
 </div></div></section>
 
 <section id="contact" style="background:var(--card);border-top:1px solid var(--line)"><div class="w">
@@ -218,18 +248,97 @@ footer{background:var(--card)}
 </main>
 
 <div id="pg" hidden></div>
-<footer><div class="w"><a class="logo" href="#top" aria-label="Finvoizer home" style="margin-bottom:20px"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#315EFB"/><rect x="18" y="15" width="8" height="34" rx="4" fill="#fff"/><rect x="18" y="15" width="28" height="8" rx="4" fill="#fff"/><rect x="18" y="28" width="22" height="8" rx="4" fill="#fff"/><circle cx="46" cy="32" r="7" fill="#19B6A4"/></svg>finvoizer</a><div class="f"><a href="#top">Home</a><a href="#p-platform">Platform</a><a href="#p-solutions">Solutions</a><a href="#p-how">How It Works</a><a href="#p-security">Security</a><a href="#p-about">About</a><a href="#contact">Contact</a></div>
+<div id="svc" hidden>
+<section class="svc-intro"><div class="w hero">
+<div><p class="eyebrow">Services</p><h1>Our Services</h1>
+<p class="svc-lead">Simplifying Accounts Payable Through Intelligent Automation</p>
+<p>We deliver end-to-end Accounts Payable automation solutions designed to transform traditional invoice processing into smarter, faster, and more efficient digital workflows.</p>
+<p>From intelligent invoice data capture and automated approvals to ERP integration and real-time financial reporting, our solutions help businesses eliminate manual processes, minimize errors, accelerate invoice cycles, and improve operational efficiency.</p>
+<div class="chips" aria-label="Highlights"><span>OCR &amp; AI capture</span><span>Multi-level approvals</span><span>2- &amp; 3-way matching</span><span>SAP &amp; Tally integration</span><span>GST validation</span></div>
+<div class="ctas"><a class="btn p" href="mailto:info@finvoizer.com?subject=Consultation%20Request">Schedule a Consultation</a></div></div>
+<div><div class="dash"><div class="bar"><i></i><i></i><i></i></div><div class="in">
+<svg class="ill" viewBox="0 0 520 330" role="img" aria-label="Illustration of an invoice moving from capture and AI extraction through approval into ERP and AP analytics">
+<defs><marker id="svAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ac"/></marker><linearGradient id="svGr" x1="0" x2="1"><stop offset="0" stop-color="#315EFB"/><stop offset="1" stop-color="#19B6A4"/></linearGradient></defs>
+<g transform="translate(8 16)"><rect class="pn" width="136" height="176" rx="10"/><rect x="14" y="16" width="52" height="8" rx="4" class="ac"/><text x="14" y="46" class="t sm">INVOICE</text><text x="14" y="63" class="t b">INV-2041</text><rect x="14" y="80" width="106" height="6" rx="3" class="ln"/><rect x="14" y="94" width="88" height="6" rx="3" class="ln"/><rect x="14" y="108" width="70" height="6" rx="3" class="ln"/><line x1="14" y1="128" x2="122" y2="128" class="dv"/><text x="14" y="150" class="t sm">Total</text><text x="122" y="150" text-anchor="end" class="t b">$4,820.00</text><rect x="6" y="72" width="124" height="2" fill="url(#svGr)"/><text x="68" y="196" text-anchor="middle" class="t cap">Capture</text></g>
+<g transform="translate(184 16)"><rect class="pn" width="152" height="176" rx="10"/><path class="ac" d="M24 14l2.2 5.6L32 21l-5.8 1.6L24 28l-2.2-5.4L16 21l5.8-1.4z"/><text x="40" y="26" class="t b">AI extraction</text>
+<rect x="12" y="44" width="128" height="26" rx="6" class="fl"/><text x="20" y="61" class="t sm">Vendor</text><text x="132" y="61" text-anchor="end" class="t xs">Northwind</text>
+<rect x="12" y="76" width="128" height="26" rx="6" class="fl"/><text x="20" y="93" class="t sm">PO number</text><text x="132" y="93" text-anchor="end" class="t xs">PO-7731</text>
+<rect x="12" y="108" width="128" height="26" rx="6" class="fl"/><text x="20" y="125" class="t sm">3-way match</text><text x="132" y="125" text-anchor="end" class="t xs ok">Matched</text>
+<rect x="12" y="140" width="128" height="26" rx="6" class="fl"/><text x="20" y="157" class="t sm">GST</text><text x="132" y="157" text-anchor="end" class="t xs ok">Validated</text><text x="76" y="196" text-anchor="middle" class="t cap">Extract &amp; validate</text></g>
+<g transform="translate(376 16)"><rect class="pn" width="136" height="176" rx="10"/><text x="14" y="28" class="t b">Approval</text>
+<circle cx="26" cy="58" r="10" class="okf"/><path d="M21 58l3.5 3.5L31 55" class="ck"/><text x="44" y="62" class="t xs">AP clerk</text>
+<line x1="26" y1="68" x2="26" y2="88" class="dv"/><circle cx="26" cy="98" r="10" class="okf"/><path d="M21 98l3.5 3.5L31 95" class="ck"/><text x="44" y="102" class="t xs">Manager</text>
+<line x1="26" y1="108" x2="26" y2="128" class="dv"/><circle cx="26" cy="138" r="10" class="pend"/><text x="44" y="142" class="t xs">Finance head</text><text x="68" y="196" text-anchor="middle" class="t cap">Approve</text></g>
+<line x1="148" y1="104" x2="180" y2="104" class="arw" marker-end="url(#svAr)"/><line x1="340" y1="104" x2="372" y2="104" class="arw" marker-end="url(#svAr)"/><line x1="444" y1="218" x2="444" y2="236" class="arw" marker-end="url(#svAr)"/>
+<g transform="translate(8 240)"><rect class="pn" width="504" height="84" rx="10"/><g transform="translate(18 20)"><ellipse cx="14" cy="6" rx="14" ry="5" class="dbf"/><path d="M0 6v28c0 2.8 6.3 5 14 5s14-2.2 14-5V6" class="db"/><path d="M0 20c0 2.8 6.3 5 14 5s14-2.2 14-5" class="db"/></g><text x="60" y="36" class="t b">ERP sync</text><rect x="60" y="46" width="40" height="20" rx="6" class="fl"/><text x="80" y="60" text-anchor="middle" class="t xs">SAP</text><rect x="106" y="46" width="44" height="20" rx="6" class="fl"/><text x="128" y="60" text-anchor="middle" class="t xs">Tally</text><rect x="156" y="46" width="52" height="20" rx="6" class="fl"/><text x="182" y="60" text-anchor="middle" class="t xs">+ more</text>
+<line x1="252" y1="14" x2="252" y2="70" class="dv"/><text x="276" y="36" class="t b">AP analytics</text><g class="bars"><rect x="420" y="44" width="13" height="26" rx="3"/><rect x="439" y="32" width="13" height="38" rx="3"/><rect x="458" y="38" width="13" height="32" rx="3"/><rect x="477" y="22" width="13" height="48" rx="3"/></g><text x="276" y="58" class="t sm">Cycle time &amp; approvals</text></g>
+</svg><p class="demo">Illustrative visual only.</p></div></div></div></div></section>
+
+<section class="svc-sec" style="background:var(--card);border-block:1px solid var(--line)"><div class="w">
+<div class="sh"><p class="eyebrow">Core services</p><h2>Core AP Automation Services</h2><p>The essentials for faster, more accurate invoice processing, from first capture to your ERP.</p></div>
+<div class="grid svc-grid">
+<article class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M3 13h18"/></svg></div><h3>Invoice Data Capture &amp; Extraction</h3><ul class="pts"><li>Automated invoice data extraction using OCR, AI and intelligent document processing.</li><li>Reduce manual data entry and improve data accuracy.</li></ul><a class="more" href="mailto:info@finvoizer.com?subject=Enquiry%3A%20Invoice%20Data%20Capture%20%26%20Extraction">Enquire about this service <span aria-hidden="true">&rarr;</span></a></article>
+<article class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><h3>Invoice Processing &amp; Management</h3><ul class="pts"><li>End-to-end invoice processing, validation, tracking and management.</li><li>Streamline the complete invoice lifecycle.</li></ul><a class="more" href="mailto:info@finvoizer.com?subject=Enquiry%3A%20Invoice%20Processing%20%26%20Management">Enquire about this service <span aria-hidden="true">&rarr;</span></a></article>
+<article class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h4a4 4 0 0 1 4 4v5"/></svg></div><h3>Automated Approval Workflows</h3><ul class="pts"><li>Configurable multi-level approval workflows.</li><li>Automated routing, notifications, reminders and escalations.</li></ul><a class="more" href="mailto:info@finvoizer.com?subject=Enquiry%3A%20Automated%20Approval%20Workflows">Enquire about this service <span aria-hidden="true">&rarr;</span></a></article>
+<article class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/></svg></div><h3>PO &amp; Non-PO Invoice Processing</h3><ul class="pts"><li>Efficient processing of purchase order and non-purchase order invoices.</li><li>Automated validation against business rules.</li></ul><a class="more" href="mailto:info@finvoizer.com?subject=Enquiry%3A%20PO%20%26%20Non-PO%20Invoice%20Processing">Enquire about this service <span aria-hidden="true">&rarr;</span></a></article>
+<article class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div><h3>Invoice Matching &amp; Reconciliation</h3><ul class="pts"><li>Automated two-way and three-way matching.</li><li>Identify discrepancies between invoices, purchase orders and goods receipts.</li></ul><a class="more" href="mailto:info@finvoizer.com?subject=Enquiry%3A%20Invoice%20Matching%20%26%20Reconciliation">Enquire about this service <span aria-hidden="true">&rarr;</span></a></article>
+<article class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><h3>ERP &amp; Accounting System Integration</h3><ul class="pts"><li>Seamless integration with SAP, Tally and other accounting platforms.</li><li>Keep approved invoice data in sync with your financial systems.</li></ul><a class="more" href="mailto:info@finvoizer.com?subject=Enquiry%3A%20ERP%20%26%20Accounting%20System%20Integration">Enquire about this service <span aria-hidden="true">&rarr;</span></a></article>
+</div></div></section>
+
+<section class="svc-sec"><div class="w">
+<div class="sh"><p class="eyebrow">AP management</p><h2>Additional AP Management Services</h2><p>Controls and visibility that keep payables accurate, compliant and on schedule.</p></div>
+<div class="grid tiles">
+<div class="card tile"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></div><div><h3>Vendor Management &amp; Onboarding</h3><p>Centralize vendor records and simplify supplier onboarding.</p></div></div>
+<div class="card tile"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></div><div><h3>Duplicate Invoice Detection</h3><p>Flag potential duplicate invoices before they are paid.</p></div></div>
+<div class="card tile"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/></svg></div><div><h3>Payment Processing &amp; Scheduling</h3><p>Plan payment runs around due dates and approval status.</p></div></div>
+<div class="card tile"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0z"/><path d="M12 9v5M12 17.5v.01"/></svg></div><div><h3>Exception Management</h3><p>Route mismatches and missing data to the right people.</p></div></div>
+<div class="card tile"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 14l6-6M9.5 8.5v.01M14.5 13.5v.01"/></svg></div><div><h3>GST &amp; Tax Compliance Validation</h3><p>Check GSTIN, tax rates and amounts against your rules.</p></div></div>
+<div class="card tile"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><div><h3>AP Reporting &amp; Analytics</h3><p>Track volumes, cycle times, approvals and liabilities.</p></div></div>
+<div class="card tile"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></div><div><h3>Audit Trail Management</h3><p>Keep a time-stamped record of every invoice action.</p></div></div>
+<a class="card tile tile-cta" href="mailto:info@finvoizer.com?subject=Enquiry"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div><h3>Need something specific?</h3><p>Tell us about your AP requirements.</p></div></a>
+</div></div></section>
+
+<section class="svc-sec band-dark"><div class="w">
+<div class="sh"><p class="eyebrow">Advanced solutions</p><h2>Advanced AP Automation Solutions</h2><p>Go beyond digitization with intelligence that reduces touchpoints and scales across your organization.</p></div>
+<div class="grid adv">
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4zM19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div><h3>AI-Powered Invoice Processing</h3><p>AI that reads, classifies and codes invoices with minimal manual input.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Touchless Invoice Processing</h3><p>Invoices that pass every rule flow straight through, untouched.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Intelligent Exception Handling</h3><p>Exceptions are categorized and routed with context for fast resolution.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div><h3>Multi-Entity AP Automation</h3><p>Run AP for multiple companies, locations and business units in one place.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><h3>Customized Approval Workflows</h3><p>Approval rules tailored by amount, department, vendor or entity.</p></div>
+</div></div></section>
+
+<section class="svc-sec" style="background:var(--card);border-bottom:1px solid var(--line)"><div class="w split">
+<div class="split-l"><p class="eyebrow">Consulting &amp; implementation</p><h2>Consulting &amp; Implementation Services</h2><p>Expert guidance at every stage, from assessing your current process to go-live and beyond.</p>
+<div class="phases" aria-hidden="true"><span>Assess</span><i></i><span>Implement</span><i></i><span>Support</span></div></div>
+<ol class="tl">
+<li><div><h3>AP Process Assessment &amp; Consulting</h3><p>Review your current AP process and identify automation opportunities.</p></div></li>
+<li><div><h3>AP Automation Strategy &amp; Roadmap</h3><p>Define priorities, milestones and success measures.</p></div></li>
+<li><div><h3>AP Software Implementation</h3><p>Configure the platform around your workflows and approval rules.</p></div></li>
+<li><div><h3>ERP Integration &amp; Configuration</h3><p>Connect and configure SAP, Tally and other accounting systems.</p></div></li>
+<li><div><h3>Data Migration &amp; System Setup</h3><p>Migrate vendor masters, open invoices and historical data.</p></div></li>
+<li><div><h3>User Training &amp; Onboarding</h3><p>Role-based training so every user is productive from day one.</p></div></li>
+<li><div><h3>Ongoing Technical Support &amp; Maintenance</h3><p>Responsive support, updates and continuous optimization.</p></div></li>
+</ol></div></section>
+
+<section class="svc-sec"><div class="w"><div class="cta">
+<h2>Ready to Transform Your Accounts Payable Process?</h2>
+<p>Discover how intelligent AP automation can reduce manual work, improve accuracy, and streamline your entire invoice management process.</p>
+<a class="btn p" href="mailto:info@finvoizer.com?subject=Consultation%20Request">Schedule a Consultation</a> <a class="btn" href="mailto:info@finvoizer.com?subject=Enquiry">Contact Us</a>
+</div></div></section>
+</div>
+<footer><div class="w"><a class="logo" href="#top" aria-label="Finvoizer home" style="margin-bottom:20px"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#315EFB"/><rect x="18" y="15" width="8" height="34" rx="4" fill="#fff"/><rect x="18" y="15" width="28" height="8" rx="4" fill="#fff"/><rect x="18" y="28" width="22" height="8" rx="4" fill="#fff"/><circle cx="46" cy="32" r="7" fill="#19B6A4"/></svg>finvoizer</a><div class="f"><a href="#top">Home</a><a href="#p-platform">Platform</a><a href="#p-services">Services</a><a href="#p-solutions">Solutions</a><a href="#p-how">How It Works</a><a href="#p-security">Security</a><a href="#p-about">About</a><a href="#contact">Contact</a></div>
 <div>© 2026 Finvoizer. All rights reserved.</div></div></footer>
 
 <script>
 var ROWS=[["Northwind Supply","INV-2041","$4,820.00","Approved","t-a"],["Halcyon Logistics","INV-8873","$12,350.50","Pending","t-p"],["Brightline Office","INV-1190","$640.25","Exception","t-e"],["Alder & Co.","INV-5517","$2,975.00","Pending","t-p"],["Meridian Freight","INV-3302","$8,110.00","Approved","t-a"]];
 var rows=document.getElementById("rows"),q=document.getElementById("q"),f=document.getElementById("f"),none=document.getElementById("none");
-function render(){var s=q.value.toLowerCase(),st=f.value,n=0;rows.innerHTML="";
+function renderRows(){var s=q.value.toLowerCase(),st=f.value,n=0;rows.innerHTML="";
 ROWS.forEach(function(r){if((st&&r[3]!==st)||(s&&(r[0]+r[1]).toLowerCase().indexOf(s)<0))return;n++;
 var tr=document.createElement("tr");[r[0],r[2]].forEach(function(t){var td=document.createElement("td");td.textContent=t;tr.appendChild(td)});
 var td=document.createElement("td"),sp=document.createElement("span");sp.className="tag "+r[4];sp.textContent=r[3];td.appendChild(sp);tr.appendChild(td);rows.appendChild(tr)});
 none.hidden=n>0}
-q.oninput=f.onchange=render;render();
+q.oninput=f.onchange=renderRows;renderRows();
 var m=document.getElementById("menu"),l=document.getElementById("links");
 m.onclick=function(){var o=l.classList.toggle("open");m.setAttribute("aria-expanded",o)};
 l.onclick=function(e){if(e.target.tagName==="A"){l.classList.remove("open");m.setAttribute("aria-expanded","false")}};
@@ -251,10 +360,13 @@ how:{t:"How It Works | Automated Invoice Processing with Finvoizer",d:"Follow an
 security:{t:"Security and Governance | Finvoizer",d:"Learn about Finvoizer governance controls: role-based access, approval permissions, audit trails, configurable workflows and document handling.",e:"Security",h:"Automation with finance-grade control.",i:"Finance teams need to know who did what, and who is allowed to. These are the governance areas Finvoizer is designed around.",c:[["Role-based access control","Limit who can view, edit and act on invoices."],["Approval permissions","Define who can approve which invoices."],["Audit trails","Keep a record of activity on each invoice."],["Secure document handling","Handle supplier documents with appropriate safeguards."],["Configurable workflows","Adapt approval paths to your policies."],["Data retention and access policies","Align records handling with your requirements."]],n:"<b>To be completed by Finvoizer before launch:</b> list only verified controls, hosting and encryption details, and any certifications actually held. None are claimed on this site."},
 about:{t:"About Finvoizer | Modernizing Accounts Payable",d:"Finvoizer is building a smarter way for businesses to manage accounts payable through intelligent automation.",e:"About",h:"Modernizing accounts payable through intelligent automation.",i:"Finvoizer is building a smarter way for businesses to manage accounts payable. Our mission is to help finance teams move beyond repetitive manual processes and operate with greater clarity, consistency, and control.",c:[["Clarity","Clear visibility into invoices and approvals."],["Consistency","Repeatable, configurable processes."],["Control","People stay in charge of decisions that matter."]]},
 nf:{t:"Page not found | Finvoizer",d:"The page you requested could not be found.",e:"404",h:"We could not find that page.",i:"The link may be out of date. Return to the homepage or book a demo.",c:[]}};
+var ST="Services | Finvoizer AP Automation, ERP Integration & Consulting",SD="End-to-end accounts payable automation services: invoice capture, approval workflows, PO matching, ERP integration with SAP and Tally, GST validation, consulting and implementation.";
 var HT=document.title,HD=document.querySelector("meta[name=description]").content;
-function render(d){return "<section class=\"pg\"><div class=\"w\"><p class=\"eyebrow\">"+d.e+"</p><h1>"+d.h+"</h1><p style=\"font-size:1.1rem;max-width:720px\">"+d.i+"</p>"+(d.c.length?"<div class=\"grid g3"+(d.steps?" steps":"")+"\" style=\"margin-top:32px\">"+d.c.map(function(x){return "<div class=\"card"+(d.steps?" step":"")+"\"><h3>"+x[0]+"</h3><p>"+x[1]+"</p></div>"}).join("")+"</div>":"")+(d.n?"<div class=\"note\">"+d.n+"</div>":"")+"<p style=\"margin-top:32px\"><a class=\"btn p\" href=\"mailto:info@finvoizer.com?subject=Enquiry\">Book a Demo</a> <a class=\"btn\" href=\"#top\">Back to home</a></p><p>Related: <a href=\"#p-platform\">Platform</a> · <a href=\"#p-solutions\">Solutions</a> · <a href=\"#p-how\">How It Works</a> · <a href=\"#p-security\">Security</a></p></div></section>"}
-function route(){var h=location.hash.slice(1),mn=document.getElementById("top"),pg=document.getElementById("pg"),mt=document.querySelector("meta[name=description]");
-if(h.indexOf("p-")===0){var d=P[h.slice(2)]||P.nf;pg.innerHTML=render(d);document.title=d.t;mt.content=d.d;mn.hidden=true;pg.hidden=false;window.scrollTo(0,0)}
+function render(d){return "<section class=\"pg\"><div class=\"w\"><p class=\"eyebrow\">"+d.e+"</p><h1>"+d.h+"</h1><p style=\"font-size:1.1rem;max-width:720px\">"+d.i+"</p>"+(d.c.length?"<div class=\"grid g3"+(d.steps?" steps":"")+"\" style=\"margin-top:32px\">"+d.c.map(function(x){return "<div class=\"card"+(d.steps?" step":"")+"\"><h3>"+x[0]+"</h3><p>"+x[1]+"</p></div>"}).join("")+"</div>":"")+(d.n?"<div class=\"note\">"+d.n+"</div>":"")+"<p style=\"margin-top:32px\"><a class=\"btn p\" href=\"mailto:info@finvoizer.com?subject=Enquiry\">Book a Demo</a> <a class=\"btn\" href=\"#top\">Back to home</a></p><p>Related: <a href=\"#p-platform\">Platform</a> · <a href=\"#p-services\">Services</a> · <a href=\"#p-solutions\">Solutions</a> · <a href=\"#p-how\">How It Works</a> · <a href=\"#p-security\">Security</a></p></div></section>"}
+function route(){var h=location.hash.slice(1),mn=document.getElementById("top"),pg=document.getElementById("pg"),sv=document.getElementById("svc"),mt=document.querySelector("meta[name=description]");
+sv.hidden=true;
+if(h==="p-services"){mn.hidden=true;pg.hidden=true;sv.hidden=false;document.title=ST;mt.content=SD;window.scrollTo(0,0)}
+else if(h.indexOf("p-")===0){var d=P[h.slice(2)]||P.nf;pg.innerHTML=render(d);document.title=d.t;mt.content=d.d;mn.hidden=true;pg.hidden=false;window.scrollTo(0,0)}
 else{mn.hidden=false;pg.hidden=true;document.title=HT;mt.content=HD;var el=h&&document.getElementById(h);if(el)el.scrollIntoView()}}
 window.addEventListener("hashchange",route);route();
 </script>
