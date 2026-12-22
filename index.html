@@ -106,7 +106,7 @@ footer{background:var(--card)}
 <header><div class="w"><nav aria-label="Primary">
 <a class="logo" href="#top" aria-label="Finvoizer home"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#315EFB"/><rect x="18" y="15" width="8" height="34" rx="4" fill="#fff"/><rect x="18" y="15" width="28" height="8" rx="4" fill="#fff"/><rect x="18" y="28" width="22" height="8" rx="4" fill="#fff"/><circle cx="46" cy="32" r="7" fill="#19B6A4"/></svg>finvoizer</a>
 <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
-<div class="links" id="links"><a href="#p-platform">Platform</a><a href="#p-solutions">Solutions</a><a href="#p-how">How It Works</a><a href="#p-security">Security</a><a href="#p-about">About</a><a href="#contact" class="btn p">Book a Demo</a></div>
+<div class="links" id="links"><a href="#p-platform">Platform</a><a href="#p-solutions">Solutions</a><a href="#p-how">How It Works</a><a href="#p-security">Security</a><a href="#p-about">About</a><a href="mailto:info@finvoizer.com?subject=Enquiry" class="btn p">Book a Demo</a></div>
 </nav></div></header>
 
 <main id="top">
@@ -115,7 +115,7 @@ footer{background:var(--card)}
 <p class="eyebrow">AI-powered AP automation</p>
 <h1>Accounts Payable Automation, Powered by AI.</h1>
 <p style="font-size:1.1rem">Capture invoices, automate approvals, match purchase orders, and streamline finance workflows with one intelligent accounts payable platform.</p>
-<div class="ctas"><a class="btn p" href="#contact">Book a Demo</a><a class="btn" href="#p-platform">Explore the Platform</a></div>
+<div class="ctas"><a class="btn p" href="mailto:info@finvoizer.com?subject=Enquiry">Book a Demo</a><a class="btn" href="#p-platform">Explore the Platform</a></div>
 <p>Built for finance teams that want less manual work and more control.</p>
 </div>
 <div>
@@ -198,7 +198,7 @@ footer{background:var(--card)}
 <section id="resources" style="padding-top:0"><div class="w"><div class="cta">
 <h2>Ready to Rethink Accounts Payable?</h2>
 <p>See how Finvoizer can help your team simplify invoice processing and bring greater visibility to finance operations.</p>
-<a class="btn p" href="#contact">Book a Demo</a> <a class="btn" href="#contact">Contact Us</a>
+<a class="btn p" href="mailto:info@finvoizer.com?subject=Enquiry">Book a Demo</a> <a class="btn" href="#contact">Contact Us</a>
 </div></div></section>
 
 <section id="contact" style="background:var(--card);border-top:1px solid var(--line)"><div class="w">
@@ -212,7 +212,6 @@ footer{background:var(--card)}
 <div class="row"><div><label for="vol">Approx. monthly invoice volume</label><select id="vol"><option value="">Select</option><option>Under 100</option><option>100–500</option><option>500–2,000</option><option>2,000+</option></select></div>
 <div><label for="proc">Current AP process</label><select id="proc"><option value="">Select</option><option>Manual / email</option><option>Spreadsheets</option><option>ERP only</option><option>Other tool</option></select></div></div>
 <div><label for="msg">Message</label><textarea id="msg" rows="4"></textarea></div>
-<div style="position:absolute;left:-9999px" aria-hidden="true"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></div>
 <button class="btn p" type="submit" id="go">Request a demo</button>
 <div id="status" role="status"></div>
 </form></div></section>
@@ -234,20 +233,17 @@ q.oninput=f.onchange=render;render();
 var m=document.getElementById("menu"),l=document.getElementById("links");
 m.onclick=function(){var o=l.classList.toggle("open");m.setAttribute("aria-expanded",o)};
 l.onclick=function(e){if(e.target.tagName==="A"){l.classList.remove("open");m.setAttribute("aria-expanded","false")}};
-var ENDPOINT="/api/book-demo",MAILTO="info@finvoizer.com"; // Azure Function in /api emails requests to info@finvoizer.com
+var MAILTO="info@finvoizer.com",SUBJECT="Enquiry"; // Demo requests open the visitor's default mail app
 document.getElementById("form").onsubmit=function(e){e.preventDefault();var ok=true,first=null;
 [["name","Enter your full name."],["email","Enter a valid work email."],["company","Enter your company name."]].forEach(function(p){
 var el=document.getElementById(p[0]),er=document.getElementById("e-"+p[0]),v=el.value.trim(),bad=!v||(p[0]==="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));
 er.textContent=bad?p[1]:"";el.setAttribute("aria-invalid",bad);if(bad){ok=false;first=first||el}});
 var s=document.getElementById("status");s.style.display="block";
 if(!ok){s.style.background="#FEE4E2";s.style.color="#B42318";s.textContent="Please fix the highlighted fields.";first.focus();return}
-function v(id){return document.getElementById(id).value.trim()}
-var go=document.getElementById("go"),form=this;go.disabled=true;
-s.style.background="var(--soft)";s.style.color="var(--text)";s.textContent="Sending…";
-fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:v("name"),email:v("email"),company:v("company"),title:v("title"),volume:v("vol"),process:v("proc"),message:v("msg"),website:v("website")})})
-.then(function(r){if(!r.ok)throw 0;form.reset();s.style.background="#DCFAE6";s.style.color="#067647";s.textContent="Thank you. Your request was received. We will be in touch shortly."})
-.catch(function(){s.style.background="#FEE4E2";s.style.color="#B42318";s.textContent="";s.append("Something went wrong. Please try again or email us at ");var a=document.createElement("a");a.href="mailto:"+MAILTO+"?subject="+encodeURIComponent("Demo request");a.textContent=MAILTO;s.append(a,".")})
-.then(function(){go.disabled=false})};
+function v(id){return document.getElementById(id).value.trim()||"-"}
+var body=["Name: "+v("name"),"Work email: "+v("email"),"Company: "+v("company"),"Job title: "+v("title"),"Monthly invoice volume: "+v("vol"),"Current AP process: "+v("proc"),"","Message:",v("msg")].join("\r\n");
+location.href="mailto:"+MAILTO+"?subject="+encodeURIComponent(SUBJECT)+"&body="+encodeURIComponent(body);
+s.style.background="#DCFAE6";s.style.color="#067647";s.textContent="";s.append("Your email app should now open with your request. Just press Send. If nothing opened, email us at ");var a=document.createElement("a");a.href="mailto:"+MAILTO+"?subject="+encodeURIComponent(SUBJECT);a.textContent=MAILTO;s.append(a,".")};
 var P={
 platform:{t:"Platform | Finvoizer AP Automation Software",d:"Explore Finvoizer: invoice capture, data extraction, approval workflows, purchase order matching, exception management, vendor records and analytics.",e:"Platform",h:"One platform for the full accounts payable workflow.",i:"Finvoizer brings invoice intake, review, approval and reporting into one place, so finance teams work from a single, consistent process.",c:[["Invoice capture and document processing","Upload or receive supplier invoices from supported documents and keep them organized in one queue."],["Data extraction and validation","Identify invoice numbers, dates, vendor details, line items, taxes and totals, then present them for review."],["Approval workflow configuration","Set configurable business rules that route each invoice to the appropriate approvers."],["Purchase order matching","Support matching invoices with purchase orders and receiving records, highlighting differences for review."],["Exception management","Surface missing data and mismatches early so people can resolve them before approval."],["Vendor information management","Keep vendor details, invoice histories and related records together."],["Reporting and analytics","Track invoice volumes, pending approvals, processing stages, upcoming obligations and exceptions."]],n:"<b>Workflow:</b> invoice received, data extracted, reviewed, approved, then approved invoice data prepared for downstream accounting or payment processes. Confirm which capabilities are live before launch."},
 solutions:{t:"Solutions | Finvoizer for Finance Teams",d:"See how Finvoizer supports small and midsize businesses, growing finance teams, enterprise finance, shared services and high-volume invoice processing.",e:"Solutions",h:"Accounts payable automation that fits how your team works.",i:"Whatever your size, the goal is the same: less repetitive work and clearer control over invoices.",c:[["Small and midsize businesses","Move from inboxes and spreadsheets to a structured invoice workflow without adding process overhead."],["Growing finance teams","Keep approvals consistent and visible as invoice volumes and team size grow."],["Enterprise finance operations","Apply configurable approval rules and role-based permissions across teams and approval chains."],["Shared services teams","Give processors one queue, clear statuses and a defined path for exceptions."],["High-volume invoice environments","Reduce repetitive entry and highlight the invoices that need human attention."]]},
@@ -256,7 +252,7 @@ security:{t:"Security and Governance | Finvoizer",d:"Learn about Finvoizer gover
 about:{t:"About Finvoizer | Modernizing Accounts Payable",d:"Finvoizer is building a smarter way for businesses to manage accounts payable through intelligent automation.",e:"About",h:"Modernizing accounts payable through intelligent automation.",i:"Finvoizer is building a smarter way for businesses to manage accounts payable. Our mission is to help finance teams move beyond repetitive manual processes and operate with greater clarity, consistency, and control.",c:[["Clarity","Clear visibility into invoices and approvals."],["Consistency","Repeatable, configurable processes."],["Control","People stay in charge of decisions that matter."]]},
 nf:{t:"Page not found | Finvoizer",d:"The page you requested could not be found.",e:"404",h:"We could not find that page.",i:"The link may be out of date. Return to the homepage or book a demo.",c:[]}};
 var HT=document.title,HD=document.querySelector("meta[name=description]").content;
-function render(d){return "<section class=\"pg\"><div class=\"w\"><p class=\"eyebrow\">"+d.e+"</p><h1>"+d.h+"</h1><p style=\"font-size:1.1rem;max-width:720px\">"+d.i+"</p>"+(d.c.length?"<div class=\"grid g3"+(d.steps?" steps":"")+"\" style=\"margin-top:32px\">"+d.c.map(function(x){return "<div class=\"card"+(d.steps?" step":"")+"\"><h3>"+x[0]+"</h3><p>"+x[1]+"</p></div>"}).join("")+"</div>":"")+(d.n?"<div class=\"note\">"+d.n+"</div>":"")+"<p style=\"margin-top:32px\"><a class=\"btn p\" href=\"#contact\">Book a Demo</a> <a class=\"btn\" href=\"#top\">Back to home</a></p><p>Related: <a href=\"#p-platform\">Platform</a> · <a href=\"#p-solutions\">Solutions</a> · <a href=\"#p-how\">How It Works</a> · <a href=\"#p-security\">Security</a></p></div></section>"}
+function render(d){return "<section class=\"pg\"><div class=\"w\"><p class=\"eyebrow\">"+d.e+"</p><h1>"+d.h+"</h1><p style=\"font-size:1.1rem;max-width:720px\">"+d.i+"</p>"+(d.c.length?"<div class=\"grid g3"+(d.steps?" steps":"")+"\" style=\"margin-top:32px\">"+d.c.map(function(x){return "<div class=\"card"+(d.steps?" step":"")+"\"><h3>"+x[0]+"</h3><p>"+x[1]+"</p></div>"}).join("")+"</div>":"")+(d.n?"<div class=\"note\">"+d.n+"</div>":"")+"<p style=\"margin-top:32px\"><a class=\"btn p\" href=\"mailto:info@finvoizer.com?subject=Enquiry\">Book a Demo</a> <a class=\"btn\" href=\"#top\">Back to home</a></p><p>Related: <a href=\"#p-platform\">Platform</a> · <a href=\"#p-solutions\">Solutions</a> · <a href=\"#p-how\">How It Works</a> · <a href=\"#p-security\">Security</a></p></div></section>"}
 function route(){var h=location.hash.slice(1),mn=document.getElementById("top"),pg=document.getElementById("pg"),mt=document.querySelector("meta[name=description]");
 if(h.indexOf("p-")===0){var d=P[h.slice(2)]||P.nf;pg.innerHTML=render(d);document.title=d.t;mt.content=d.d;mn.hidden=true;pg.hidden=false;window.scrollTo(0,0)}
 else{mn.hidden=false;pg.hidden=true;document.title=HT;mt.content=HD;var el=h&&document.getElementById(h);if(el)el.scrollIntoView()}}
