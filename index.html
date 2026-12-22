@@ -100,6 +100,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue)}
 #security .note{background:#131C33;color:#E4E7EC;border-left-color:var(--teal)}
 .cta{background:linear-gradient(135deg,#0B1220 0%,#16224A 100%);border-radius:16px;padding:72px 32px}
 footer{background:var(--card)}
+/* Contact block */
+.contact{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}@media(max-width:800px){.contact{grid-template-columns:1fr;gap:28px}}
+.contact p{max-width:520px}.contact-card{display:flex;flex-direction:column;align-items:flex-start}
+.contact-label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin:0 0 4px}
+.contact-mail{font-family:Newsreader,Georgia,serif;font-size:1.6rem;color:var(--navy);text-decoration:none;margin-bottom:20px;word-break:break-all}.contact-mail:hover{color:var(--blue)}
 /* Services page */
 .svc-intro{padding:64px 0 96px}.svc-intro .hero{padding-top:0}
 .svc-lead{font-family:Newsreader,Georgia,serif;font-size:clamp(1.3rem,2.3vw,1.65rem);line-height:1.3;color:var(--navy);margin-bottom:18px}
@@ -231,20 +236,13 @@ footer{background:var(--card)}
 <a class="btn p" href="mailto:info@finvoizer.com?subject=Enquiry">Book a Demo</a> <a class="btn" href="mailto:info@finvoizer.com?subject=Enquiry">Contact Us</a>
 </div></div></section>
 
-<section id="contact" style="background:var(--card);border-top:1px solid var(--line)"><div class="w">
-<p class="eyebrow">Demo request</p><h2>Book a Demo</h2>
-<p>Tell us about your accounts payable process and we will follow up.</p>
-<form id="form" novalidate>
-<div class="row"><div><label for="name">Full name</label><input id="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name" role="alert"></span></div>
-<div><label for="email">Work email</label><input id="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="err" id="e-email" role="alert"></span></div></div>
-<div class="row"><div><label for="company">Company name</label><input id="company" autocomplete="organization" required aria-describedby="e-company"><span class="err" id="e-company" role="alert"></span></div>
-<div><label for="title">Job title</label><input id="title" autocomplete="organization-title"></div></div>
-<div class="row"><div><label for="vol">Approx. monthly invoice volume</label><select id="vol"><option value="">Select</option><option>Under 100</option><option>100–500</option><option>500–2,000</option><option>2,000+</option></select></div>
-<div><label for="proc">Current AP process</label><select id="proc"><option value="">Select</option><option>Manual / email</option><option>Spreadsheets</option><option>ERP only</option><option>Other tool</option></select></div></div>
-<div><label for="msg">Message</label><textarea id="msg" rows="4"></textarea></div>
-<button class="btn p" type="submit" id="go">Request a demo</button>
-<div id="status" role="status"></div>
-</form></div></section>
+<section id="contact" style="background:var(--card);border-top:1px solid var(--line)"><div class="w contact">
+<div><p class="eyebrow">Contact</p><h2>Get in touch</h2>
+<p>Questions about AP automation, or want to see Finvoizer in action? Email us and our team will get back to you.</p></div>
+<div class="card contact-card"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+<p class="contact-label">Email</p><a class="contact-mail" href="mailto:info@finvoizer.com?subject=Enquiry">info@finvoizer.com</a>
+<a class="btn p" href="mailto:info@finvoizer.com?subject=Enquiry">Email us</a></div>
+</div></section>
 </main>
 
 <div id="pg" hidden></div>
@@ -342,17 +340,6 @@ q.oninput=f.onchange=renderRows;renderRows();
 var m=document.getElementById("menu"),l=document.getElementById("links");
 m.onclick=function(){var o=l.classList.toggle("open");m.setAttribute("aria-expanded",o)};
 l.onclick=function(e){if(e.target.tagName==="A"){l.classList.remove("open");m.setAttribute("aria-expanded","false")}};
-var MAILTO="info@finvoizer.com",SUBJECT="Enquiry"; // Demo requests open the visitor's default mail app
-document.getElementById("form").onsubmit=function(e){e.preventDefault();var ok=true,first=null;
-[["name","Enter your full name."],["email","Enter a valid work email."],["company","Enter your company name."]].forEach(function(p){
-var el=document.getElementById(p[0]),er=document.getElementById("e-"+p[0]),v=el.value.trim(),bad=!v||(p[0]==="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));
-er.textContent=bad?p[1]:"";el.setAttribute("aria-invalid",bad);if(bad){ok=false;first=first||el}});
-var s=document.getElementById("status");s.style.display="block";
-if(!ok){s.style.background="#FEE4E2";s.style.color="#B42318";s.textContent="Please fix the highlighted fields.";first.focus();return}
-function v(id){return document.getElementById(id).value.trim()||"-"}
-var body=["Name: "+v("name"),"Work email: "+v("email"),"Company: "+v("company"),"Job title: "+v("title"),"Monthly invoice volume: "+v("vol"),"Current AP process: "+v("proc"),"","Message:",v("msg")].join("\r\n");
-location.href="mailto:"+MAILTO+"?subject="+encodeURIComponent(SUBJECT)+"&body="+encodeURIComponent(body);
-s.style.background="#DCFAE6";s.style.color="#067647";s.textContent="";s.append("Your email app should now open with your request. Just press Send. If nothing opened, email us at ");var a=document.createElement("a");a.href="mailto:"+MAILTO+"?subject="+encodeURIComponent(SUBJECT);a.textContent=MAILTO;s.append(a,".")};
 var P={
 platform:{t:"Platform | Finvoizer AP Automation Software",d:"Explore Finvoizer: invoice capture, data extraction, approval workflows, purchase order matching, exception management, vendor records and analytics.",e:"Platform",h:"One platform for the full accounts payable workflow.",i:"Finvoizer brings invoice intake, review, approval and reporting into one place, so finance teams work from a single, consistent process.",c:[["Invoice capture and document processing","Upload or receive supplier invoices from supported documents and keep them organized in one queue."],["Data extraction and validation","Identify invoice numbers, dates, vendor details, line items, taxes and totals, then present them for review."],["Approval workflow configuration","Set configurable business rules that route each invoice to the appropriate approvers."],["Purchase order matching","Support matching invoices with purchase orders and receiving records, highlighting differences for review."],["Exception management","Surface missing data and mismatches early so people can resolve them before approval."],["Vendor information management","Keep vendor details, invoice histories and related records together."],["Reporting and analytics","Track invoice volumes, pending approvals, processing stages, upcoming obligations and exceptions."]],n:"<b>Workflow:</b> invoice received, data extracted, reviewed, approved, then approved invoice data prepared for downstream accounting or payment processes. Confirm which capabilities are live before launch."},
 solutions:{t:"Solutions | Finvoizer for Finance Teams",d:"See how Finvoizer supports small and midsize businesses, growing finance teams, enterprise finance, shared services and high-volume invoice processing.",e:"Solutions",h:"Accounts payable automation that fits how your team works.",i:"Whatever your size, the goal is the same: less repetitive work and clearer control over invoices.",c:[["Small and midsize businesses","Move from inboxes and spreadsheets to a structured invoice workflow without adding process overhead."],["Growing finance teams","Keep approvals consistent and visible as invoice volumes and team size grow."],["Enterprise finance operations","Apply configurable approval rules and role-based permissions across teams and approval chains."],["Shared services teams","Give processors one queue, clear statuses and a defined path for exceptions."],["High-volume invoice environments","Reduce repetitive entry and highlight the invoices that need human attention."]]},
