@@ -72,6 +72,7 @@ h3{font-size:1rem;font-weight:600;letter-spacing:-.01em}
 section{padding:104px 0}
 .eyebrow{font-size:.72rem;letter-spacing:.16em;color:#1D3FBF;font-weight:600}
 .links a{font-size:.9rem;font-weight:500}
+.links a[aria-current=page]{color:var(--blue);font-weight:600;box-shadow:inset 0 -2px 0 var(--blue);padding-bottom:4px}
 .logo{font-weight:500;letter-spacing:-.04em;font-size:1.5rem;gap:10px}
 .btn{border-radius:8px;font-weight:500;padding:12px 24px;transition:background .2s,border-color .2s,color .2s}
 .btn.p{background:var(--navy);border-color:var(--navy);color:var(--bg)}
@@ -382,6 +383,8 @@ var HT=document.title,HD=document.querySelector("meta[name=description]").conten
 function render(d){return "<section class=\"pg\"><div class=\"w\"><p class=\"eyebrow\">"+d.e+"</p><h1>"+d.h+"</h1><p style=\"font-size:1.1rem;max-width:720px\">"+d.i+"</p>"+(d.c.length?"<div class=\"grid g3"+(d.steps?" steps":"")+"\" style=\"margin-top:32px\">"+d.c.map(function(x){return "<div class=\"card"+(d.steps?" step":"")+"\"><h3>"+x[0]+"</h3><p>"+x[1]+"</p></div>"}).join("")+"</div>":"")+(d.n?"<div class=\"note\">"+d.n+"</div>":"")+"<p style=\"margin-top:32px\"><a class=\"btn p\" href=\"mailto:info@finvoizer.com?subject=Enquiry\">Book a Demo</a> <a class=\"btn\" href=\"#top\">Back to home</a></p><p>Related: <a href=\"#p-platform\">Platform</a> · <a href=\"#p-services\">Services</a> · <a href=\"#p-solutions\">Solutions</a> · <a href=\"#p-how\">How It Works</a> · <a href=\"#p-security\">Security</a></p></div></section>"}
 function route(){var h=location.hash.slice(1),mn=document.getElementById("top"),pg=document.getElementById("pg"),sv=document.getElementById("svc"),mt=document.querySelector("meta[name=description]");
 sv.hidden=true;
+var cur=h.indexOf("p-")===0?"#"+h:"#top";
+[].forEach.call(document.querySelectorAll("#links a:not(.btn)"),function(a){if(a.getAttribute("href")===cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
 if(h==="p-services"){mn.hidden=true;pg.hidden=true;sv.hidden=false;document.title=ST;mt.content=SD;window.scrollTo(0,0)}
 else if(h.indexOf("p-")===0){var d=P[h.slice(2)]||P.nf;pg.innerHTML=render(d);document.title=d.t;mt.content=d.d;mn.hidden=true;pg.hidden=false;window.scrollTo(0,0)}
 else{mn.hidden=false;pg.hidden=true;document.title=HT;mt.content=HD;var el=h&&document.getElementById(h);if(el)el.scrollIntoView()}}
