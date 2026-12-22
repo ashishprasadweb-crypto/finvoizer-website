@@ -212,6 +212,7 @@ footer{background:var(--card)}
 <div class="row"><div><label for="vol">Approx. monthly invoice volume</label><select id="vol"><option value="">Select</option><option>Under 100</option><option>100–500</option><option>500–2,000</option><option>2,000+</option></select></div>
 <div><label for="proc">Current AP process</label><select id="proc"><option value="">Select</option><option>Manual / email</option><option>Spreadsheets</option><option>ERP only</option><option>Other tool</option></select></div></div>
 <div><label for="msg">Message</label><textarea id="msg" rows="4"></textarea></div>
+<div style="position:absolute;left:-9999px" aria-hidden="true"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></div>
 <button class="btn p" type="submit" id="go">Request a demo</button>
 <div id="status" role="status"></div>
 </form></div></section>
@@ -233,18 +234,20 @@ q.oninput=f.onchange=render;render();
 var m=document.getElementById("menu"),l=document.getElementById("links");
 m.onclick=function(){var o=l.classList.toggle("open");m.setAttribute("aria-expanded",o)};
 l.onclick=function(e){if(e.target.tagName==="A"){l.classList.remove("open");m.setAttribute("aria-expanded","false")}};
-var ENDPOINT=""; // Set to your CRM/backend URL before launch
+var ENDPOINT="/api/book-demo",MAILTO="info@finvoizer.com"; // Azure Function in /api emails requests to info@finvoizer.com
 document.getElementById("form").onsubmit=function(e){e.preventDefault();var ok=true,first=null;
 [["name","Enter your full name."],["email","Enter a valid work email."],["company","Enter your company name."]].forEach(function(p){
 var el=document.getElementById(p[0]),er=document.getElementById("e-"+p[0]),v=el.value.trim(),bad=!v||(p[0]==="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));
 er.textContent=bad?p[1]:"";el.setAttribute("aria-invalid",bad);if(bad){ok=false;first=first||el}});
 var s=document.getElementById("status");s.style.display="block";
 if(!ok){s.style.background="#FEE4E2";s.style.color="#B42318";s.textContent="Please fix the highlighted fields.";first.focus();return}
-if(!ENDPOINT){s.style.background="#FEF0C7";s.style.color="#93370D";s.textContent="Form validated, but no backend or CRM endpoint is connected yet, so nothing was sent. Integration required before launch.";return}
+function v(id){return document.getElementById(id).value.trim()}
+var go=document.getElementById("go"),form=this;go.disabled=true;
 s.style.background="var(--soft)";s.style.color="var(--text)";s.textContent="Sending…";
-fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name.value,email:email.value,company:company.value,title:title.value,volume:vol.value,process:proc.value,message:msg.value})})
-.then(function(r){if(!r.ok)throw 0;s.style.background="#DCFAE6";s.style.color="#067647";s.textContent="Thank you. Your request was received."})
-.catch(function(){s.style.background="#FEE4E2";s.style.color="#B42318";s.textContent="Something went wrong. Please try again."})};
+fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:v("name"),email:v("email"),company:v("company"),title:v("title"),volume:v("vol"),process:v("proc"),message:v("msg"),website:v("website")})})
+.then(function(r){if(!r.ok)throw 0;form.reset();s.style.background="#DCFAE6";s.style.color="#067647";s.textContent="Thank you. Your request was received. We will be in touch shortly."})
+.catch(function(){s.style.background="#FEE4E2";s.style.color="#B42318";s.textContent="";s.append("Something went wrong. Please try again or email us at ");var a=document.createElement("a");a.href="mailto:"+MAILTO+"?subject="+encodeURIComponent("Demo request");a.textContent=MAILTO;s.append(a,".")})
+.then(function(){go.disabled=false})};
 var P={
 platform:{t:"Platform | Finvoizer AP Automation Software",d:"Explore Finvoizer: invoice capture, data extraction, approval workflows, purchase order matching, exception management, vendor records and analytics.",e:"Platform",h:"One platform for the full accounts payable workflow.",i:"Finvoizer brings invoice intake, review, approval and reporting into one place, so finance teams work from a single, consistent process.",c:[["Invoice capture and document processing","Upload or receive supplier invoices from supported documents and keep them organized in one queue."],["Data extraction and validation","Identify invoice numbers, dates, vendor details, line items, taxes and totals, then present them for review."],["Approval workflow configuration","Set configurable business rules that route each invoice to the appropriate approvers."],["Purchase order matching","Support matching invoices with purchase orders and receiving records, highlighting differences for review."],["Exception management","Surface missing data and mismatches early so people can resolve them before approval."],["Vendor information management","Keep vendor details, invoice histories and related records together."],["Reporting and analytics","Track invoice volumes, pending approvals, processing stages, upcoming obligations and exceptions."]],n:"<b>Workflow:</b> invoice received, data extracted, reviewed, approved, then approved invoice data prepared for downstream accounting or payment processes. Confirm which capabilities are live before launch."},
 solutions:{t:"Solutions | Finvoizer for Finance Teams",d:"See how Finvoizer supports small and midsize businesses, growing finance teams, enterprise finance, shared services and high-volume invoice processing.",e:"Solutions",h:"Accounts payable automation that fits how your team works.",i:"Whatever your size, the goal is the same: less repetitive work and clearer control over invoices.",c:[["Small and midsize businesses","Move from inboxes and spreadsheets to a structured invoice workflow without adding process overhead."],["Growing finance teams","Keep approvals consistent and visible as invoice volumes and team size grow."],["Enterprise finance operations","Apply configurable approval rules and role-based permissions across teams and approval chains."],["Shared services teams","Give processors one queue, clear statuses and a defined path for exceptions."],["High-volume invoice environments","Reduce repetitive entry and highlight the invoices that need human attention."]]},
