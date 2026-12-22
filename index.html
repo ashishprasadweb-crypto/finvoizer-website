@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Finvoizer | AI-Powered Accounts Payable Automation</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23315EFB'/%3E%3Crect x='18' y='15' width='8' height='34' rx='4' fill='%23fff'/%3E%3Crect x='18' y='15' width='28' height='8' rx='4' fill='%23fff'/%3E%3Crect x='18' y='28' width='22' height='8' rx='4' fill='%23fff'/%3E%3Ccircle cx='46' cy='32' r='7' fill='%2319B6A4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 <meta name="description" content="Automate accounts payable with Finvoizer. Streamline invoice capture, data extraction, approvals, purchase order matching, and finance workflows.">
 <style>
 :root{--navy:#101828;--blue:#315EFB;--teal:#19B6A4;--bg:#F8FAFC;--card:#fff;--text:#101828;--mute:#667085;--line:#E4E7EC;--soft:#EEF2FF;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -100,6 +100,28 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue)}
 #security .note{background:#131C33;color:#E4E7EC;border-left-color:var(--teal)}
 .cta{background:linear-gradient(135deg,#0B1220 0%,#16224A 100%);border-radius:16px;padding:72px 32px}
 footer{background:var(--card)}
+/* Pricing promo banner */
+.promo{position:relative;overflow:hidden;margin-top:72px;padding:44px 0;background:linear-gradient(120deg,#0B1220 0%,#14204A 48%,#1B2E6E 100%);border-block:1px solid #1F2A44;isolation:isolate}
+.promo:before,.promo:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(60px);pointer-events:none}
+.promo:before{width:420px;height:420px;left:-120px;top:-220px;background:rgba(25,182,164,.35)}
+.promo:after{width:480px;height:480px;right:-140px;bottom:-300px;background:rgba(49,94,251,.45)}
+.promo-in{display:flex;align-items:center;gap:32px}
+.promo-ic{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#19B6A4,#315EFB);box-shadow:0 0 0 6px rgba(25,182,164,.15),0 10px 30px -6px rgba(25,182,164,.6)}
+.promo-ic svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.promo-txt{flex:1;min-width:0}
+.promo-txt p{margin:0}
+.promo-h{font-weight:700;font-size:clamp(1.5rem,2.8vw,2.15rem);line-height:1.15;letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.promo-hl{margin-top:6px!important;font-weight:700;font-size:clamp(1.05rem,1.9vw,1.4rem);letter-spacing:.05em;text-transform:uppercase;color:#6EE7D5;text-shadow:0 0 14px rgba(25,182,164,.35)}
+.promo-sub{margin-top:10px!important;max-width:640px;color:#B9C3D8;font-size:1rem;line-height:1.55}
+.promo .promo-btn{flex:none;background:#fff;border-color:#fff;color:#101828;font-weight:600;padding:14px 26px;box-shadow:0 8px 28px -8px rgba(110,231,213,.7);transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+.promo .promo-btn:hover{background:#6EE7D5;border-color:#6EE7D5;color:#0B1220;transform:translateY(-1px);box-shadow:0 12px 32px -8px rgba(110,231,213,.9)}
+.promo .promo-btn:focus-visible{outline-color:#6EE7D5}
+@media(prefers-reduced-motion:no-preference){
+.promo-hl{animation:promoGlow 2.8s ease-in-out infinite}
+.promo-ic{animation:promoRing 2.8s ease-in-out infinite}}
+@keyframes promoGlow{0%,100%{opacity:.82;text-shadow:0 0 8px rgba(25,182,164,.25)}50%{opacity:1;text-shadow:0 0 22px rgba(110,231,213,.75),0 0 2px rgba(255,255,255,.4)}}
+@keyframes promoRing{0%,100%{box-shadow:0 0 0 6px rgba(25,182,164,.15),0 10px 30px -6px rgba(25,182,164,.6)}50%{box-shadow:0 0 0 12px rgba(25,182,164,.08),0 10px 36px -4px rgba(25,182,164,.85)}}
+@media(max-width:860px){.promo-in{flex-direction:column;text-align:center;gap:20px}.promo-sub{margin-inline:auto}.promo{padding:40px 0;margin-top:56px}}
 /* Contact block */
 .contact{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}@media(max-width:800px){.contact{grid-template-columns:1fr;gap:28px}}
 .contact p{max-width:520px}.contact-card{display:flex;flex-direction:column;align-items:flex-start}
@@ -167,6 +189,14 @@ footer{background:var(--card)}
 <p class="demo">Illustrative demo data. Not actual customer results.</p>
 </div></div></div>
 </div>
+
+<aside class="promo" aria-labelledby="promo-h"><div class="w promo-in">
+<div class="promo-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/><path d="M10 15l4.5-4.5M10.6 11.1v.01M13.9 14.4v.01"/></svg></div>
+<div class="promo-txt"><p class="promo-h" id="promo-h">Competitive Pricing</p>
+<p class="promo-hl">Guaranteed Lowest in the Market!</p>
+<p class="promo-sub">Get enterprise-grade AP Automation solutions at unbeatable prices without compromising on quality, performance, or support.</p></div>
+<a class="btn promo-btn" href="mailto:info@finvoizer.com?subject=Quote%20Request">Get Your Best Quote <span aria-hidden="true">&rarr;</span></a>
+</div></aside>
 
 <section><div class="w">
 <h2 style="max-width:720px">Spend Less Time Processing Invoices. More Time Moving Business Forward.</h2>
